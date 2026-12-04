@@ -21,8 +21,12 @@ def rho_Ein(r): #en kpc
     alpha = 0.17
     return rho_s * np.exp(-2 / alpha * ((r / r_s)**alpha - 1))
 
+def r(s,theta) : 
+    return (r_sun**2 +s**2 - 2*r_sun*s*np.cos(theta))**(1/2)
+
 def J_factor(theta, model): #annihilation J-factor
-    return integrate.quad(lambda s: 1/r_sun * (model((r_sun**2 +s**2 - 2*r_sun*s*np.cos(theta))**(1/2))/rho_sun)**2, 0, 100)
+    return integrate.quad(lambda s: 1/r_sun * (model(r(s, theta))/rho_sun)**2, 0, 100)
+
 
 plt.figure(figsize=(8,6))
 plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW)[0] for theta in np.linspace(0.1, 180, 100)])
@@ -31,4 +35,4 @@ plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_Ein)
 plt.xlabel('Angle (degrees)')
 plt.ylabel('J-factor')
 plt.legend(['NFW', 'Isothermal', 'Einasto'])
-plt.show()
+plt.savefig('J_factor', dpi=300)
