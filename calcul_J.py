@@ -25,9 +25,16 @@ def r(s,theta) :
     return (r_sun**2 +s**2 - 2*r_sun*s*np.cos(theta))**(1/2)
 
 def J_factor(theta, model): #annihilation J-factor
-    return integrate.quad(lambda s: 1/r_sun * (model(r(s, theta))/rho_sun)**2, 0, 100)
+   return integrate.quad(lambda s: 1/r_sun * (model(r(s, theta))/rho_sun)**2, 0, 100)
 
+def J_bar_rect(b_min, b_max, l_min, l_max, model): #annihilation J-bar factor
+    return 1 / integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b), l_min, l_max)[0], b_min, b_max)[0] * integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b) * J_factor(np.arccos(np.cos(b)*np.cos(l)), model=model)[0], l_min, l_max)[0], b_min, b_max)[0]
 
+print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_NFW))
+print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_Iso))
+print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_Ein))
+
+""" 
 plt.figure(figsize=(8,6))
 plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW)[0] for theta in np.linspace(0.1, 180, 100)])
 plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_Iso)[0] for theta in np.linspace(0.1, 180, 100)])
@@ -35,4 +42,6 @@ plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_Ein)
 plt.xlabel('Angle (degrees)')
 plt.ylabel('J-factor')
 plt.legend(['NFW', 'Isothermal', 'Einasto'])
-plt.savefig('J_factor', dpi=300)
+plt.savefig('J_factor', dpi=300) 
+
+"""
