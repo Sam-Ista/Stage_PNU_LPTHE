@@ -27,8 +27,11 @@ def r(s,theta) :
 def J_factor(theta, model): #annihilation J-factor
    return integrate.quad(lambda s: 1/r_sun * (model(r(s, theta))/rho_sun)**2, 0, 100)
 
+def theta(l,b):
+    return np.arccos(np.cos(b)*np.cos(l))
+    
 def J_bar_rect(b_min, b_max, l_min, l_max, model): #annihilation J-bar factor
-    return 1 / integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b), l_min, l_max)[0], b_min, b_max)[0] * integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b) * J_factor(np.arccos(np.cos(b)*np.cos(l)), model=model)[0], l_min, l_max)[0], b_min, b_max)[0]
+    return (1 / integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b), l_min, l_max)[0], b_min, b_max)[0]) * integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b) * J_factor(theta(b,l), model=model)[0], l_min, l_max)[0], b_min, b_max)[0]
 
 print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_NFW))
 print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_Iso))
