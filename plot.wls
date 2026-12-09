@@ -13,3 +13,6 @@ g = LogLogPlot[{spec["b", x], spec["W", x], spec["\[Tau]", x],spec["e", x]},
   PlotLegends -> {"b b-bar", "W+ W-", "\[Tau]+ \[Tau]-", "e+ e-"},
   ImageSize -> 600];
 Export["gamma_multi_loglog.png", g, ImageResolution -> 200];
+
+res = ;
+Export["resultats.json", res]   (* ou "resultats.csv" *)
