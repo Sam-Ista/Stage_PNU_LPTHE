@@ -33,9 +33,9 @@ def theta(l,b):
 def J_bar_rect(b_min, b_max, l_min, l_max, model): #annihilation J-bar factor
     return (1 / integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b), l_min, l_max)[0], b_min, b_max)[0]) * integrate.quad(lambda b: integrate.quad(lambda l: np.cos(b) * J_factor(theta(b,l), model=model)[0], l_min, l_max)[0], b_min, b_max)[0]
 
-print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_NFW))
-print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_Iso))
-print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_Ein))
+print(J_bar_rect(0, 15*np.pi/180, 0, 15*np.pi/180, model=rho_NFW))
+print(J_bar_rect(0, 15*np.pi/180, 0, 15*np.pi/180, model=rho_Iso))
+print(J_bar_rect(0, 15*np.pi/180, 0, 15*np.pi/180, model=rho_Ein))
 
 def J_bar_disk(theta_max, model): #annihilation J-bar factor
     return 1 / integrate.quad(lambda theta: np.sin(theta), 0, theta_max)[0] * integrate.quad(lambda theta: np.sin(theta) * J_factor(theta, model=model)[0], 0, theta_max)[0]
