@@ -34,6 +34,13 @@ print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_NFW))
 print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_Iso))
 print(J_bar_rect(0, 10*np.pi/180, 0, 10*np.pi/180, model=rho_Ein))
 
+def J_bar_disk(theta_max, model): #annihilation J-bar factor
+    return 1 / integrate.quad(lambda theta: np.sin(theta), 0, theta_max)[0] * integrate.quad(lambda theta: np.sin(theta) * J_factor(theta, model=model)[0], 0, theta_max)[0]
+
+print(J_bar_disk(1*np.pi/180, model=rho_NFW))
+print(J_bar_disk(1*np.pi/180, model=rho_Iso))
+print(J_bar_disk(1*np.pi/180, model=rho_Ein))
+
 """ 
 plt.figure(figsize=(8,6))
 plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW)[0] for theta in np.linspace(0.1, 180, 100)])
