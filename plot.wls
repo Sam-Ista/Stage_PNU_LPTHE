@@ -14,5 +14,13 @@ g = LogLogPlot[{spec["b", x], spec["W", x], spec["\[Tau]", x],spec["e", x]},
   ImageSize -> 600];
 Export["gamma_multi_loglog.png", g, ImageResolution -> 200];
 
-res = ;
-Export["resultats.json", res]   (* ou "resultats.csv" *)
+spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_String, n_Integer : 200] :=
+ Export[fichier,
+  Prepend[
+   Table[
+    {10.^lx, 10.^dlNdlxIEW[primaire -> final][masseDM, lx]/(10.^lx*Log[10.])},
+    {lx, Subdivide[-5, -0.001, n]}],
+   {"x", "dNdx"}],
+  "CSV"];
+
+spectreAnnihilation["b", "\[Gamma]", 1000., "resultats.csv"];
