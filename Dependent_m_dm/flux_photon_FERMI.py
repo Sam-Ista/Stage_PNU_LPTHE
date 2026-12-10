@@ -16,8 +16,8 @@ m_dm = 1*10**6 #MeV
 def delta_omega_rect(b_min, b_max, l_min, l_max): 
     return 4 * (l_max - l_min) * (np.sin(b_max) - np.sin(b_min))
 
-def flux_photons(J_bar, delta_omega, dN_dx, sigmav = sigma_v): #flux of photons in cm^-2 s^-1
-    return (sigmav * r_sun * KPC_CM / (8 * np.pi)) * (rho_sun / m_dm)**2 * (1/m_dm) * J_bar * delta_omega * dN_dx
+def flux_photons(J_bar, delta_omega, dN_dx, sigmav = sigma_v, mDM = m_dm): #flux of photons in cm^-2 s^-1
+    return (sigmav * r_sun * KPC_CM / (8 * np.pi)) * (rho_sun / mDM)**2 * (1/mDM) * J_bar * delta_omega * dN_dx
 
 data = pd.read_csv("resultats_1_TeV.csv") 
 x = data["x"].to_numpy()
