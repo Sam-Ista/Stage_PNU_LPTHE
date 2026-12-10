@@ -8,7 +8,7 @@ KPC_CM = 3.0857e21   # 1 kpc en cm
 r_sun = 8.33 #kpc
 rho_sun = 0.3*10**3 # MeV/cm^3
 sigma_v = 3*10**(-26) #cm^3/s
-m_dm = 1000*10**3 #MeV
+m_dm = 1*10**6 #MeV
 
 def delta_omega_rect(b_min, b_max, l_min, l_max): 
     return 4 * (l_max - l_min) * (np.sin(b_max) - np.sin(b_min))
@@ -44,9 +44,9 @@ for nom, rho in profils.items():
     plt.loglog(E, E**2 * dPhi_dE, label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
 
 infos = (
-    f"$m_{{\\rm DM}}$ = {m_dm} MeV\n"
+    f"$m_{{\\rm DM}}$ = ${10^6}$ MeV\n"
     f"Canal : $b\\bar b$\n"
-    f"Région : $|b|<{np.degrees(b_max):.0f}^\\circ$, $|\\ell|<{np.degrees(l_max):.0f}^\\circ$"
+    f"Region : $|b|<{np.degrees(b_max):.0f}^\\circ$, $|\\ell|<{np.degrees(l_max):.0f}^\\circ$"
 )
 
 ax = plt.gca()
@@ -56,6 +56,7 @@ ax.text(0.03, 0.05, infos, transform=ax.transAxes,
 
 plt.xlabel(r"$E_\gamma$ [MeV]")
 plt.xlim(1e3, 1e5)
+plt.ylim(1e-8, 1e-2)
 plt.ylabel(r"$E_\gamma^2 \frac{d\Phi}{dE_\gamma}$ [MeV cm$^{-2}$ s$^{-1}$]")
 plt.legend()
 plt.grid(True, which="both", alpha=0.3)
