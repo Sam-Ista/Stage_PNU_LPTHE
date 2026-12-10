@@ -16,7 +16,7 @@ def delta_omega_rect(b_min, b_max, l_min, l_max):
 def flux_photons(J_bar, delta_omega, dN_dx): #flux of photons in cm^-2 s^-1
     return (sigma_v * r_sun * KPC_CM / (8 * np.pi)) * (rho_sun / m_dm)**2 * (1/m_dm) * J_bar * delta_omega * dN_dx
 
-data = pd.read_csv("resultats.csv") 
+data = pd.read_csv("resultats_1_TeV.csv") 
 x = data["x"].to_numpy()
 dN_dx = data["dNdx"].to_numpy()
 E = m_dm * x  
@@ -35,6 +35,17 @@ for nom, rho in profils.items():
     J_bar = J_bar_rect(b_min, b_max, l_min, l_max, model=rho)
     dPhi_dE = flux_photons(J_bar, d_omega, dN_dx)
     plt.loglog(x, dPhi_dE, label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
+
+infos = (
+    f"$m_{{\\rm DM}}$ = {m_dm} GeV\n"
+    f"Canal : $b\\bar b$\n"
+    f"Région : $|b|<{np.degrees(b_max):.0f}^\\circ$, $|\\ell|<{np.degrees(l_max):.0f}^\\circ$"
+)
+
+ax = plt.gca()
+ax.text(0.03, 0.05, infos, transform=ax.transAxes,
+        fontsize=9, va="bottom", ha="left",
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="gray", alpha=0.85))
 
 plt.xlabel(r"$x = E_\gamma / m_{\rm DM}$")
 plt.ylabel(r"$d\Phi/dE_\gamma$ [GeV$^{-1}$ cm$^{-2}$ s$^{-1}$]")
