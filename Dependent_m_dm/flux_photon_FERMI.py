@@ -47,7 +47,7 @@ for nom, rho in profils.items():
     plt.loglog(E, E**2 * dPhi_dE, label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
 
 infos = (
-    f"$m_{{\\rm DM}}$ = 10^6 MeV\n"
+    f"$m_{{\\rm DM}}$ = 10**6 MeV\n"
     f"Canal : $b\\bar b$\n"
     f"Region : $|b|<{np.degrees(b_max):.0f}^\\circ$, $|\\ell|<{np.degrees(l_max):.0f}^\\circ$"
 )

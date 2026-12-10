@@ -1,19 +1,8 @@
 PrependTo[$Path, ParentDirectory[DirectoryName[$InputFileName]]];
 Get["Indep_m_dm/dlNdlxEW.m"];
 
-mDM = 1000.; (*GeV*)
-
-spec[canal_, x_?NumericQ] := 10^dlNdlxIEW[canal -> "\[Gamma]"][mDM, Log10[x]];
-dNdlogx[x_?NumericQ] := 10^dlNdlxIEW["b" -> "\[Gamma]"][mDM, Log10[x]];
-
-g = LogLogPlot[{spec["b", x], spec["W", x], spec["\[Tau]", x],spec["e", x]}, 
-  {x, 10^-5, 1},
-  Frame -> True, GridLines -> Automatic,
-  FrameLabel -> {"x = E / m_DM", "dN / dlog10(x)"},
-  PlotRange -> {All, {10^-2, 10^3}},
-  PlotLegends -> {"b b-bar", "W+ W-", "\[Tau]+ \[Tau]-", "e+ e-"},
-  ImageSize -> 600];
-Export["gamma_multi_loglog_2.png", g, ImageResolution -> 200];
+masses = {10^4., 5*10^4., 10^5., 10^6., 10^7.}; 
+canal = "b";
 
 spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_String, n_Integer : 200] :=
  Export[fichier,
@@ -24,4 +13,16 @@ spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_St
    {"x", "dNdx"}],
   "CSV"];
 
-spectreAnnihilation["b", "\[Gamma]", 1000., "resultats_2.csv"];
+Do[
+ spectreAnnihilation[canal, "\[Gamma]", m, "resultats_" <> ToString[Round[m]] <> "MeV.csv"],
+ {m, masses}];
+
+dNdlogx[c_, m_, x_?NumericQ] := 10^dlNdlxIEW[c -> "\[Gamma]"][m, Log10[x]];
+
+g = LogLogPlot[Evaluate[Table[dNdlogx[canal, m, x], {m, masses}]], {x, 10^-5, 1},
+  Frame -> True, GridLines -> Automatic,
+  FrameLabel -> {"x = E / m_DM", "dN / dlog10(x)"},
+  PlotRange -> {All, {10^-2, 10^3}},
+  PlotLegends -> (ToString[Round[#]] <> " MeV" & /@ masses),
+  ImageSize -> 600];
+Export["gamma_masses_loglog.png", g, ImageResolution -> 200];
