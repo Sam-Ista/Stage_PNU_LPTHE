@@ -1,4 +1,5 @@
-Get["dlNdlxEW.m"];
+PrependTo[$Path, ParentDirectory[DirectoryName[$InputFileName]]];
+Get["Indep_m_dm/dlNdlxEW.m"];
 
 mDM = 1000.; (*GeV*)
 
@@ -12,7 +13,7 @@ g = LogLogPlot[{spec["b", x], spec["W", x], spec["\[Tau]", x],spec["e", x]},
   PlotRange -> {All, {10^-2, 10^3}},
   PlotLegends -> {"b b-bar", "W+ W-", "\[Tau]+ \[Tau]-", "e+ e-"},
   ImageSize -> 600];
-Export["gamma_multi_loglog.png", g, ImageResolution -> 200];
+Export["gamma_multi_loglog_2.png", g, ImageResolution -> 200];
 
 spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_String, n_Integer : 200] :=
  Export[fichier,
@@ -23,4 +24,4 @@ spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_St
    {"x", "dNdx"}],
   "CSV"];
 
-spectreAnnihilation["b", "\[Gamma]", 1000., "resultats.csv"];
+spectreAnnihilation["b", "\[Gamma]", 1000., "resultats_2.csv"];

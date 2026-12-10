@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": [
+        "./Indep_m_dm"
+    ]
+}
