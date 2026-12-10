@@ -55,6 +55,7 @@ ax.text(0.03, 0.05, infos, transform=ax.transAxes,
         bbox=dict(boxstyle="round", facecolor="white", edgecolor="gray", alpha=0.85))
 
 plt.xlabel(r"$E_\gamma$ [MeV]")
+plt.xlim(1e3, 1e5)
 plt.ylabel(r"$E_\gamma^2 \frac{d\Phi}{dE_\gamma}$ [MeV cm$^{-2}$ s$^{-1}$]")
 plt.legend()
 plt.grid(True, which="both", alpha=0.3)
