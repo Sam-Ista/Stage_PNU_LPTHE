@@ -91,9 +91,19 @@ plt.figure(figsize=(7, 5))
 plt.loglog(L_tot_NFW[:, 0]*10**(-3), L_tot_NFW[:, 1], 'o-', label='NFW', markersize=3)
 plt.loglog(L_tot_Iso[:, 0]*10**(-3), L_tot_Iso[:, 1], 's-', label='Isotherme', markersize=3)
 plt.loglog(L_tot_Ein[:, 0]*10**(-3), L_tot_Ein[:, 1], '^-', label='Einasto', markersize=3)
+
+infos = (
+    f"Canal : $b\\bar b$\n"
+    f"Region : $|b|<{np.degrees(b_max):.0f}^\\circ$, $|\\ell|<{np.degrees(l_max):.0f}^\\circ$"
+)
+
+ax = plt.gca()
+ax.text(0.97, 0.05, infos, transform=ax.transAxes,
+        fontsize=9, va="bottom", ha="right", multialignment="left",
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="gray", alpha=0.85))
+
 plt.xlabel(r"$m_{\rm DM}$ [GeV]")
 plt.ylabel(r"$\langle \sigma v \rangle_{\rm max}$ [cm$^3$/s]")
-plt.title("Valeur maximale de " r"$ \langle \sigma v \rangle$" " compatible avec les observations de FERMI-LAT")
 plt.legend()
 plt.grid(True, which="both", alpha=0.3)
 plt.savefig('sigmav_max_comparaison', dpi=300)
