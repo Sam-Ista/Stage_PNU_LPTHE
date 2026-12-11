@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from Indep_m_dm.calcul_J import J_bar_disk, J_bar_rect, rho_NFW, rho_Iso, rho_Ein
+from Dependent_m_dm.comparaison_m_dm import J_bars, d_omega
 
 KPC_CM = 3.0857e21   # 1 kpc en cm
 r_sun = 8.33 #kpc
@@ -23,26 +24,18 @@ data = pd.read_csv("resultats_1_TeV.csv")
 x = data["x"].to_numpy()
 dN_dx = data["dNdx"].to_numpy()
 E = m_dm * x  
-b_min, b_max = 0.0, np.radians(15)
-l_min, l_max = 0.0, np.radians(15)
-J_bar = J_bar_rect(b_min, b_max, l_min, l_max, model=rho_NFW)   
-d_omega = delta_omega_rect(b_min, b_max, l_min, l_max)
-dPhi_dE = flux_photons(J_bar, d_omega, dN_dx)
 
 data_2 = pd.read_csv("../Indep_m_dm/obs_FERMI.csv", skipinitialspace=True)
 E_FERMI = data_2["E"].to_numpy()
 E_FERMI_dNdE_FERMI = data_2["E2dNdE"].to_numpy()
 
 plt.figure(figsize=(7, 5))
-
 plt.loglog(E_FERMI, E_FERMI_dNdE_FERMI, 'o', label='FERMI-LAT', markersize=3, color='black')
 
 profils = {"NFW": rho_NFW, "Isotherme": rho_Iso, "Einasto": rho_Ein}
 
-d_omega = delta_omega_rect(b_min, b_max, l_min, l_max)   
-
 for nom, rho in profils.items():
-    J_bar = J_bar_rect(b_min, b_max, l_min, l_max, model=rho)
+    J_bar = J_bars[nom]
     dPhi_dE = flux_photons(J_bar, d_omega, dN_dx)
     plt.loglog(E, E**2 * dPhi_dE, label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
 
