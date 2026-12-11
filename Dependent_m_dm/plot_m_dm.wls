@@ -14,7 +14,7 @@ spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_St
   "CSV"];
 
 Do[
- spectreAnnihilation[canal, "\[Gamma]", m, "resultats_" <> ToString[Round[m]] <> "MeV.csv"],
+ spectreAnnihilation[canal, "\[Gamma]", m, "resultats_masses/resultats_" <> ToString[Round[m]] <> "MeV.csv"],
  {m, masses}];
 
 dNdlogx[c_, m_, x_?NumericQ] := 10^dlNdlxIEW[c -> "\[Gamma]"][m/1000, Log10[x]];
