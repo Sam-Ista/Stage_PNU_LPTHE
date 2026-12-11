@@ -11,7 +11,6 @@ from scipy.optimize import minimize_scalar
 
 resultats_masses = Path(__file__).parent / "resultats_masses"
 
-
 KPC_CM = 3.0857e21
 r_sun = 8.33        # kpc
 rho_sun = 0.3*10**3 # MeV/cm^3
@@ -33,10 +32,12 @@ def flux_photons(J_bar, delta_omega, dN_dx, sigmav, m_dm):
 
 b_min, b_max = 0.0, np.radians(15)
 l_min, l_max = 0.0, np.radians(15)
-d_omega = delta_omega_rect(b_min, b_max, l_min, l_max)
 E_FERMI, E_FERMI_dNdE_FERMI = np.loadtxt("../Indep_m_dm/obs_FERMI.csv", delimiter=',', skiprows=1, usecols=(0, 1), unpack=True)
 
-
+d_omega = delta_omega_rect(b_min, b_max, l_min, l_max)
+J_bars = {}
+for nom, rho in profils.items():
+    J_bars[nom] = J_bar_rect(b_min, b_max, l_min, l_max, model=rho)
 
 def interpolate_flux(E_grid, E_FERMI, E_FERMI_dNdE_FERMI):
     """
@@ -63,7 +64,7 @@ for fic in resultats_masses.glob("resultats_*.csv"):
     E = m_dm * x 
 
     for nom, rho in profils.items():
-        J_bar = J_bar_rect(b_min, b_max, l_min, l_max, model=rho)
+        J_bar = J_bars[nom]
         dPhi_dE = flux_photons(J_bar, d_omega, dN_dx, sigma_v, m_dm)
 
         model_at_FERMI = E_FERMI**2 * interpolate_flux(E_FERMI, E, dPhi_dE)
@@ -83,19 +84,26 @@ for fic in resultats_masses.glob("resultats_*.csv"):
         elif nom == "Einasto":
             L_Ein = np.append(L_Ein, sigmav_max)
 
-
-print("\nMasse de DM (MeV):", L_m_dm)
-print("sigmav_max (NFW):", L_NFW)
-print("sigmav_max (Isotherme):", L_Iso)
-print("sigmav_max (Einasto):", L_Ein)
-
+L_tot_NFW = np.sort(np.array(list(zip(L_m_dm, L_NFW))), axis=0) #on trie les masses croissantes
+L_tot_Iso = np.sort(np.array(list(zip(L_m_dm, L_Iso))), axis=0)
+L_tot_Ein = np.sort(np.array(list(zip(L_m_dm, L_Ein))), axis=0)
 plt.figure(figsize=(7, 5))
-plt.loglog(L_m_dm, L_NFW, 'o-', label='NFW', markersize=3)
-plt.loglog(L_m_dm, L_Iso, 's-', label='Isotherme', markersize=3)
-plt.loglog(L_m_dm, L_Ein, '^-', label='Einasto', markersize=3)
-plt.xlabel(r"$m_{\rm DM}$ [MeV]")
+plt.loglog(L_tot_NFW[:, 0]*10**(-3), L_tot_NFW[:, 1], 'o-', label='NFW', markersize=3)
+plt.loglog(L_tot_Iso[:, 0]*10**(-3), L_tot_Iso[:, 1], 's-', label='Isotherme', markersize=3)
+plt.loglog(L_tot_Ein[:, 0]*10**(-3), L_tot_Ein[:, 1], '^-', label='Einasto', markersize=3)
+
+infos = (
+    f"Canal : $b\\bar b$\n"
+    f"Region : $|b|<{np.degrees(b_max):.0f}^\\circ$, $|\\ell|<{np.degrees(l_max):.0f}^\\circ$"
+)
+
+ax = plt.gca()
+ax.text(0.97, 0.05, infos, transform=ax.transAxes,
+        fontsize=9, va="bottom", ha="right", multialignment="left",
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="gray", alpha=0.85))
+
+plt.xlabel(r"$m_{\rm DM}$ [GeV]")
 plt.ylabel(r"$\langle \sigma v \rangle_{\rm max}$ [cm$^3$/s]")
-plt.title("Valeur maximale de " r"$ \langle \sigma v \rangle$" " compatible avec les observations de FERMI-LAT")
 plt.legend()
 plt.grid(True, which="both", alpha=0.3)
 plt.savefig('sigmav_max_comparaison', dpi=300)
