@@ -20,10 +20,13 @@ def delta_omega_rect(b_min, b_max, l_min, l_max):
 def flux_photons(J_bar, delta_omega, dN_dx, sigmav = sigma_v, mDM = m_dm): #flux of photons in cm^-2 s^-1
     return (sigmav * r_sun * KPC_CM / (8 * np.pi)) * (rho_sun / mDM)**2 * (1/mDM) * J_bar * delta_omega * dN_dx
 
-data = pd.read_csv("resultats_1_TeV.csv") 
-x = data["x"].to_numpy()
-dN_dx = data["dNdx"].to_numpy()
+datab = pd.read_csv("resultats_1_TeV_b.csv") 
+x = datab["x"].to_numpy()
+dN_dx_b = datab["dNdx"].to_numpy()
 E = m_dm * x  
+
+datamu = pd.read_csv("resultats_1_TeV_mu.csv") 
+dN_dx_mu = datamu["dNdx"].to_numpy()
 
 data_2 = pd.read_csv("../Indep_m_dm/obs_FERMI.csv", skipinitialspace=True)
 E_FERMI = data_2["E"].to_numpy()
@@ -36,8 +39,10 @@ profils = {"NFW": rho_NFW, "Isotherme": rho_Iso, "Einasto": rho_Ein}
 
 for nom, rho in profils.items():
     J_bar = J_bars[nom]
-    dPhi_dE = flux_photons(J_bar, d_omega, dN_dx)
-    plt.loglog(E, E**2 * dPhi_dE, label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
+    dPhi_dE_b = flux_photons(J_bar, d_omega, dN_dx_b)
+    plt.loglog(E, E**2 * dPhi_dE_b, label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
+    dPhi_dE_mu = flux_photons(J_bar, d_omega, dN_dx_mu)
+    plt.loglog(E, E**2 * dPhi_dE_mu,"-", label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
 
 infos = (
     f"$m_{{\\rm DM}}$ = 10**6 MeV\n"
