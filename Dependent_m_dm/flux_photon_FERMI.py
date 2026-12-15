@@ -40,9 +40,9 @@ profils = {"NFW": rho_NFW, "Isotherme": rho_Iso, "Einasto": rho_Ein}
 for nom, rho in profils.items():
     J_bar = J_bars[nom]
     dPhi_dE_b = flux_photons(J_bar, d_omega, dN_dx_b)
-    plt.loglog(E, E**2 * dPhi_dE_b, label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
+    plt.loglog(E, E**2 * dPhi_dE_b, label=f"{nom} canal b ($\\bar J$ = {J_bar:.3g})")
     dPhi_dE_mu = flux_photons(J_bar, d_omega, dN_dx_mu)
-    plt.loglog(E, E**2 * dPhi_dE_mu,"-", label=f"{nom} ($\\bar J$ = {J_bar:.3g})")
+    plt.loglog(E, E**2 * dPhi_dE_mu, linestyle="dashed", label=f"{nom} canal mu ($\\bar J$ = {J_bar:.3g})")
 
 infos = (
     f"$m_{{\\rm DM}}$ = 10**6 MeV\n"
