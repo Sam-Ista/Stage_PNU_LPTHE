@@ -52,7 +52,7 @@ infos = (
 
 ax = plt.gca()
 ax.text(0.03, 0.05, infos, transform=ax.transAxes,
-        fontsize=9, va="bottom", ha="left",
+        fontsize=5, va="bottom", ha="left",
         bbox=dict(boxstyle="round", facecolor="white", edgecolor="gray", alpha=0.85))
 
 plt.xlabel(r"$E_\gamma$ [MeV]")
