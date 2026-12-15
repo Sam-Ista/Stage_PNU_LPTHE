@@ -4,7 +4,7 @@ Get["Indep_m_dm/dlNdlxEW.m"];
 mDM = 1000.; (*GeV*)
 
 spec[canal_, x_?NumericQ] := 10^dlNdlxIEW[canal -> "\[Gamma]"][mDM, Log10[x]];
-dNdlogx[x_?NumericQ] := 10^dlNdlxIEW["Mu" -> "\[Gamma]"][mDM, Log10[x]];
+dNdlogx[x_?NumericQ] := 10^dlNdlxIEW["\[Mu]" -> "\[Gamma]"][mDM, Log10[x]];
 
 g = LogLogPlot[{spec["\[Mu]", x], spec["W", x], spec["\[Tau]", x],spec["e", x]}, 
   {x, 10^-5, 1},
@@ -24,4 +24,4 @@ spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_St
    {"x", "dNdx"}],
   "CSV"];
 
-spectreAnnihilation["b", "\[Gamma]", 1000., "resultats_1_TeV_Mu.csv"];
+spectreAnnihilation["\[Mu]", "\[Gamma]", 1000., "resultats_1_TeV_Mu.csv"];
