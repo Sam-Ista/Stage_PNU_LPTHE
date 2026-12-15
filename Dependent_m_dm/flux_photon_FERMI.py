@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from Indep_m_dm.calcul_J import J_bar_disk, J_bar_rect, rho_NFW, rho_Iso, rho_Ein
-from Dependent_m_dm.comparaison_m_dm import J_bars, d_omega
+from Dependent_m_dm.comparaison_m_dm import J_bars, d_omega, b_max, l_max
 
 KPC_CM = 3.0857e21   # 1 kpc en cm
 r_sun = 8.33 #kpc

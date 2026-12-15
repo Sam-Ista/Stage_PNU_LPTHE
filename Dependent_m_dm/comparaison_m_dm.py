@@ -12,7 +12,7 @@ r_sun = 8.33        # kpc
 rho_sun = 0.3*10**3 # MeV/cm^3
 sigma_v = 3e-26     # cm^3/s
 
-masses = [10**4, 5*10**4, 10**5, 10**6, 10**7]   # MeV
+masses = pd.read_csv("masses.csv")["m_MeV"].to_numpy()
 profils = {"NFW": rho_NFW, "Isotherme": rho_Iso, "Einasto": rho_Ein}
 
 b_min, b_max = 0.0, np.radians(15)
@@ -33,7 +33,7 @@ for nom, rho in profils.items():
 
 # On trace le flux de photons pour chaque profil et chaque masse
 for m in masses:
-    data = pd.read_csv(f"resultats_{m}MeV.csv")      # lu une seule fois par masse
+    data = pd.read_csv(f"resultats_masses/canal_b/resultats_{m}MeV.csv")      # lu une seule fois par masse
     x = data["x"].to_numpy()
     dN_dx = data["dNdx"].to_numpy()
     E = m * x
@@ -48,5 +48,5 @@ for m in masses:
     plt.title(f"$m_{{\\rm DM}}$ = {m} MeV")
     plt.legend()
     plt.grid(True, which="both", alpha=0.3)
-    plt.savefig(f"flux_m{m}MeV.png", dpi=300)
+    #plt.savefig(f"flux_m{m}MeV.png", dpi=300)
     plt.close()

@@ -24,4 +24,4 @@ spectreAnnihilation[primaire_String, final_String, masseDM_?NumericQ, fichier_St
    {"x", "dNdx"}],
   "CSV"];
 
-spectreAnnihilation["b", "\[Gamma]", 1000., "resultats_1_TeV"];
+spectreAnnihilation["b", "\[Gamma]", 1000., "resultats_1_TeV.csv"];
