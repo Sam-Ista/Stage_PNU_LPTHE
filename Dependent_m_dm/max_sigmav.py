@@ -9,7 +9,7 @@ from Indep_m_dm.calcul_J import J_bar_disk, J_bar_rect, rho_NFW, rho_Iso, rho_Ei
 from scipy.optimize import minimize_scalar
 
 
-resultats_masses = Path(__file__).parent / "resultats_masses"
+resultats_masses = Path(__file__).parent / "resultats_masses" / "canal_W"
 
 KPC_CM = 3.0857e21
 r_sun = 8.33        # kpc
@@ -93,7 +93,7 @@ plt.loglog(L_tot_Iso[:, 0]*10**(-3), L_tot_Iso[:, 1], 's-', label='Isotherme', m
 plt.loglog(L_tot_Ein[:, 0]*10**(-3), L_tot_Ein[:, 1], '^-', label='Einasto', markersize=3)
 
 infos = (
-    f"Canal : $b\\bar b$\n"
+    f"Canal : " r"$W^+ W^-  $""\n"
     f"Region : $|b|<{np.degrees(b_max):.0f}^\\circ$, $|\\ell|<{np.degrees(l_max):.0f}^\\circ$"
 )
 
@@ -106,4 +106,4 @@ plt.xlabel(r"$m_{\rm DM}$ [GeV]")
 plt.ylabel(r"$\langle \sigma v \rangle_{\rm max}$ [cm$^3$/s]")
 plt.legend()
 plt.grid(True, which="both", alpha=0.3)
-plt.savefig('sigmav_max_comparaison', dpi=300)
+plt.savefig('sigmav_max_comparaison_W', dpi=300)
