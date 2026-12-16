@@ -6,7 +6,7 @@ rho_sun = 0.3 # GeV cm^-3
 r_sun = 8.33 #kpc
 G = 6.67430e-11 # m^3 kg^-1 s^-2
 alpha = 3.0857e21 # 1 kpc en cm
-c = 3.0e10 # cm/s
+c = 3.0e8 # m/s
 
 def rho_NFW(r): #en kpc
     rho_s = 0.184 # GeV cm^-3
