@@ -46,11 +46,12 @@ def f(v, r) :
 
 
 plt.figure(figsize=(8,6))
-plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=0) for theta in np.linspace(0.1, 180, 100)], label='s-wave')
-plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=2) for theta in np.linspace(0.1, 180, 100)], label='p-wave')
-plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=4) for theta in np.linspace(0.1, 180, 100)], label='d-wave')
+plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=0) for theta in np.linspace(0.01, 180, 100)], label='s-wave')
+plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=2) for theta in np.linspace(0.01, 180, 100)], label='p-wave')
+plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=4) for theta in np.linspace(0.01, 180, 100)], label='d-wave')
 plt.xlabel('Angle (degrees)')
 plt.ylabel('J-factor')
 plt.legend()
+plt.grid(True,  which="both")
 plt.savefig('J_factor_vitesse', dpi=300) 
 
