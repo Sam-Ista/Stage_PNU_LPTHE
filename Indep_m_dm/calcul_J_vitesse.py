@@ -20,9 +20,6 @@ def J_factor(theta, model,n):
     r = lambda l: np.sqrt(r_sun**2 + l**2 -2*r_sun*l*np.cos(theta))
     return integrate.quad(lambda l: 1/r_sun * (model(r(l))/rho_sun)**2*moment(n, r(l))/(c**n), 0, 100)[0]
 
-
-
-
 def mass_enclosed(r) : # r en kpc
     #retourne la masse totale de matière noire contenue dans un rayon r (en kpc) pour le profil NFW (masse en GeV)
     return 4 * np.pi * integrate.quad(lambda r_prime: r_prime**2 * rho_NFW(r_prime), 0, r * alpha)[0]
@@ -37,3 +34,13 @@ def f(v, r) :
     sigma_v_rel = np.sqrt(2/3) * circular_speed(r) # vitesse de dispersion en m/s
     N = np.pi**(-3/2) * sigma_v_rel**(-3)
     return N * np.exp(-v**2 / sigma_v_rel**2)
+
+plt.figure(figsize=(8,6))
+plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=0) for theta in np.linspace(0.1, 180, 100)], label='s-wave')
+plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=2) for theta in np.linspace(0.1, 180, 100)], label='p-wave')
+plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=4) for theta in np.linspace(0.1, 180, 100)], label='d-wave')
+plt.xlabel('Angle (degrees)')
+plt.ylabel('J-factor')
+plt.legend()
+plt.savefig('J_factor_vitesse', dpi=300) 
+
