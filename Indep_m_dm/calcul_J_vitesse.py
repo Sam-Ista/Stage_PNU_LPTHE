@@ -52,6 +52,5 @@ plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW,
 plt.xlabel('Angle (degrees)')
 plt.ylabel('J-factor')
 plt.legend()
-plt.grid(True,  which="both")
 plt.savefig('J_factor_vitesse', dpi=300) 
 
