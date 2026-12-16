@@ -33,7 +33,7 @@ def circular_speed (r): # r en kpc
 def f(v, r) : 
     sigma_v_rel = np.sqrt(2/3) * circular_speed(r) # vitesse de dispersion en m/s
     N = np.pi**(-3/2) * sigma_v_rel**(-3)
-    return N * np.exp(-v**2 / sigma_v_rel**2)
+    return N * np.exp(-np.linalg.norm(v)**2 / sigma_v_rel**2)
 
 plt.figure(figsize=(8,6))
 plt.semilogy(np.linspace(0, 180, 100), [J_factor(theta*np.pi/180, model=rho_NFW, n=0) for theta in np.linspace(0.1, 180, 100)], label='s-wave')
