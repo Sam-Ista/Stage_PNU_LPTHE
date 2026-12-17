@@ -67,7 +67,7 @@ plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW,
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=0, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='s-wave sim')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=2, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='p-wave sim')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=4, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='d-wave sim')
-plt.xlabel('Angle (degrees)')
+plt.xlabel(r"$\theta$ (degrees)")
 plt.ylabel('J-factor' r' [GeV$^2$ cm$^{-5}$]')
 plt.legend()
 plt.savefig('J_factor_vitesse', dpi=300) 
