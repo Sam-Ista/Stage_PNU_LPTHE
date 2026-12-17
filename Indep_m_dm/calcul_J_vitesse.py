@@ -1,6 +1,9 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import scipy.integrate as integrate
+import pandas as pd
+from pathlib import Path
+from scipy.interpolate import PchipInterpolator
 
 CM_KPC = 3.0857e21     # cm par kpc
 M_KPC  = 3.0857e19     # m par kpc
@@ -11,6 +14,10 @@ rho_sun = 0.3 # GeV cm^-3
 r_sun = 8.33 #kpc
 c = 3.0e8 # m/s
 
+rad = pd.read_csv("vc_r.csv")["r"].to_numpy()
+v_c = pd.read_csv("vc_r.csv")["vc"].to_numpy()
+vc_interp = PchipInterpolator(rad, v_c, extrapolate=False)
+
 
 def rho_NFW(r): #en kpc
     return rho_s * (r_s / r) * (1 + r / r_s)**(-2)
@@ -20,12 +27,20 @@ def moment(n, r):
     return integrate.tplquad(lambda v_x, v_y, v_z: 8*f((v_x, v_y, v_z), r)*np.sqrt(v_x**2 + v_y**2 + v_z**2)**n, 0, np.inf, 0, np.inf, 0, np.inf)[0]
 '''
 
-def moment(n,r):
+def moment(n,r, sim=False):
+    if sim:
+        if r <= rad[-1]:
+            sigma = np.sqrt(2/3) * vc_interp(r) * 1000
+            return {0: 1, 2: 1.5 * sigma**2, 4: 3.75 * sigma**4}[n]
+        else:
+            return 0
     sigma = np.sqrt(2/3) * circular_speed(r)
     return {0: 1, 2: 1.5 * sigma**2, 4: 3.75 * sigma**4}[n]
 
-def J_factor(theta, model,n):
+def J_factor(theta, model,n, sim=False):
     r = lambda l: np.sqrt(r_sun**2 + l**2 -2*r_sun*l*np.cos(theta))
+    if sim:
+        return integrate.quad(lambda l: (1/r_sun)*(model(r(l))/rho_sun)**2*moment(n, r(l), sim=True)/(c**n), 0, 100)[0]
     return integrate.quad(lambda l: (1/r_sun)*(model(r(l))/rho_sun)**2*moment(n, r(l))/(c**n), 0, 100)[0]
 
 def mass_enclosed(r) : # r en kpc
@@ -49,8 +64,10 @@ plt.figure(figsize=(8,6))
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=0) for theta in np.linspace(0.01, 180, 500)], label='s-wave')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=2) for theta in np.linspace(0.01, 180, 500)], label='p-wave')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=4) for theta in np.linspace(0.01, 180, 500)], label='d-wave')
+plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=0, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='s-wave sim')
+plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=2, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='p-wave sim')
+plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=4, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='d-wave sim')
 plt.xlabel('Angle (degrees)')
 plt.ylabel('J-factor' r' [GeV$^2$ cm$^{-5}$]')
 plt.legend()
 plt.savefig('J_factor_vitesse', dpi=300) 
-
