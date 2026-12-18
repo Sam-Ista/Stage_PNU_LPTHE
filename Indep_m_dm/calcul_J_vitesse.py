@@ -48,6 +48,7 @@ def J_factor(theta, model,n, sim=False):
         return integrate.quad(lambda l: (1/r_sun)*(model(r(l))/rho_sun)**2*moment(n, r(l), sim=True)/(c**n), 0, 100)[0]
     return integrate.quad(lambda l: (1/r_sun)*(model(r(l))/rho_sun)**2*moment(n, r(l))/(c**n), 0, 100)[0]
 
+
 def mass_enclosed(r) : # r en kpc
     #retourne la masse totale de matière noire contenue dans un rayon r (en kpc) pour le profil NFW (masse en GeV)                   # r en kpc -> masse en GeV
     x = r / r_s
@@ -73,6 +74,11 @@ plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW,
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=2, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='p-wave sim')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=4, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='d-wave sim')
 plt.xlabel(r"$\theta$ (degrees)")
-plt.ylabel('J-factor' r' [GeV$^2$ cm$^{-5}$]')
+plt.ylabel(r'J-factor [GeV$^2$ cm$^{-5}$]')
 plt.legend()
+<<<<<<< HEAD
+plt.savefig('J_factor_vitesse_dimension', dpi=300) 
+
+=======
 plt.savefig('J_factor_vitesse', dpi=300) 
+>>>>>>> 4800d9d609f38fe4fb2bc4c1e25080f181032f32
