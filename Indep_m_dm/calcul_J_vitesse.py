@@ -71,9 +71,5 @@ plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW,
 plt.xlabel(r"$\theta$ (degrees)")
 plt.ylabel(r'J-factor [GeV$^2$ cm$^{-5}$]')
 plt.legend()
-<<<<<<< HEAD
-plt.savefig('J_factor_vitesse_dimension', dpi=300) 
-
-=======
 plt.savefig('J_factor_vitesse', dpi=300) 
->>>>>>> 4800d9d609f38fe4fb2bc4c1e25080f181032f32
+
