@@ -16,8 +16,12 @@ c = 3.0e8 # m/s
 
 rad = pd.read_csv("vc_r.csv")["r"].to_numpy()
 v_c = pd.read_csv("vc_r.csv")["vc"].to_numpy()
-vc_interp = PchipInterpolator(rad, v_c, extrapolate=False)
+vc_interp = PchipInterpolator(rad, v_c, extrapolate=True)
 
+plt.figure(figsize=(8,6))
+plt.plot(rad, v_c, label='Simulation', linestyle="solid")
+plt.plot(np.linspace(0, 100, 1000), vc_interp(np.linspace(0, 100, 1000)), linestyle="dashed", label='Interpolation')
+plt.savefig('extrapolation', dpi=300)
 
 def rho_NFW(r): #en kpc
     return rho_s * (r_s / r) * (1 + r / r_s)**(-2)
@@ -34,6 +38,7 @@ def moment(n,r, sim=False):
             return {0: 1, 2: 1.5 * sigma**2, 4: 3.75 * sigma**4}[n]
         else:
             return 0
+
     sigma = np.sqrt(2/3) * circular_speed(r)
     return {0: 1, 2: 1.5 * sigma**2, 4: 3.75 * sigma**4}[n]
 
@@ -59,12 +64,12 @@ def f(v, r) :
     return N * np.exp(-np.linalg.norm(v)**2 / sigma_v_rel**2)
 '''
 
+print(str(J_factor(10*np.pi/180, model=rho_NFW, n=4, sim=True)) + " a")
 
 plt.figure(figsize=(8,6))
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=0) for theta in np.linspace(0.01, 180, 500)], label='s-wave')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=2) for theta in np.linspace(0.01, 180, 500)], label='p-wave')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=4) for theta in np.linspace(0.01, 180, 500)], label='d-wave')
-plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=0, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='s-wave sim')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=2, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='p-wave sim')
 plt.semilogy(np.linspace(0, 180, 500), [J_factor(theta*np.pi/180, model=rho_NFW, n=4, sim=True) for theta in np.linspace(0.01, 180, 500)], linestyle="dashed", label='d-wave sim')
 plt.xlabel(r"$\theta$ (degrees)")
